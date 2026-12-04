@@ -1,0 +1,41 @@
+[tools]
+hk = "2.11.0"
+"aqua:jdx/jactionlint" = "2.6.0"
+zizmor = "1.31.1"
+
+[hooks]
+postinstall = "hk install --mise"
+
+[tasks.check]
+run = '''
+make verify-tree
+if dotnet --list-sdks 2>/dev/null | grep -q '^10\.'; then
+  make restore-locked build format
+else
+  echo "skipping .NET checks: .NET 10 SDK (global.json) not installed locally"
+fi
+'''
+
+[tasks.test]
+run = '''
+make test-python test-kodi
+if dotnet --list-sdks 2>/dev/null | grep -q '^10\.'; then
+  make test-dotnet
+fi
+'''
+
+[tasks.lint-workflows]
+run = """
+jactionlint --profile default .github/workflows/*.yml
+zizmor --no-online-audits .github/workflows
+"""
+
+[tasks.conventions]
+run = '''
+for f in CLAUDE.md GEMINI.md .cursorrules .windsurfrules .clinerules CONTEXT.md .mise.toml; do
+  if [ -e "$f" ]; then echo "forbidden/legacy file: $f"; exit 1; fi
+done
+'''
+
+[tasks.gate]
+run = ["mise run check", "mise run test ::: lint-workflows ::: conventions"]
