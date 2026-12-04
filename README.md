@@ -230,7 +230,7 @@ Explanation — understand the design:
 - [Test matrix](docs/TEST_MATRIX.md) — what is tested on which hosts;
 - [Threat model](docs/threat-model.md) — security assumptions and surfaces;
 - [Architecture decisions](docs/adr) — durable decisions behind the design;
-- [Glossary](CONTEXT.md) — project terms and the words to avoid.
+- [Glossary](GLOSSARY.md) — project terms and the words to avoid.
 
 Command output blocks in these documents were captured from real runs (macOS, Python 3.14, rclone 1.71.1, `ia` 5.9.0 unless a block says otherwise). Blocks that are illustrative rather than captured are labeled as such.
 

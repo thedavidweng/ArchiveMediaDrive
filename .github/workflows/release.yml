@@ -128,10 +128,10 @@ jobs:
               python3 -c "import zipfile, sys, os; z=zipfile.ZipFile('dist/ArchiveMediaDrive.Kodi-'+os.environ['GITHUB_REF_NAME']+'.zip'); bad=[n for n in z.namelist() if n.endswith(('.so','.dll','.exe','.pyd','.dylib'))]; sys.exit(1 if bad else 0)"
               ;;
             jellyfin)
-              if unzip -Z1 "dist/ArchiveMediaDrive.Jellyfin-$GITHUB_REF_NAME.zip" | grep -qE '^(Jellyfin\.|MediaBrowser\.).*\.dll$'; then exit 1; fi
+              if grep -qE '^(Jellyfin\.|MediaBrowser\.).*\.dll$' < <(unzip -Z1 "dist/ArchiveMediaDrive.Jellyfin-$GITHUB_REF_NAME.zip"); then exit 1; fi
               ;;
             emby)
-              if unzip -Z1 "dist/ArchiveMediaDrive.Emby-$GITHUB_REF_NAME.zip" | grep -qE '^(Emby\.|MediaBrowser\.).*\.dll$'; then exit 1; fi
+              if grep -qE '^(Emby\.|MediaBrowser\.).*\.dll$' < <(unzip -Z1 "dist/ArchiveMediaDrive.Emby-$GITHUB_REF_NAME.zip"); then exit 1; fi
               ;;
           esac
 
@@ -140,7 +140,7 @@ jobs:
           PLATFORM: ${{ steps.versions.outputs.platform }}
         run: |
           if [ "$PLATFORM" = "kodi" ]; then
-            if find plugins/kodi/repo -type f \( -name '*.so' -o -name '*.dll' -o -name '*.exe' \) | grep -q .; then
+            if grep -q . < <(find plugins/kodi/repo -type f \( -name '*.so' -o -name '*.dll' -o -name '*.exe' \)); then
               exit 1
             fi
           fi
